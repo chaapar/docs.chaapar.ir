@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستندات Bot API چاپار</title>
+<meta name="description" content="مستندات رسمی Bot API پیام‌رسان چاپار — ساخت ربات، ارسال و مدیریت پیام، دکمه‌های شیشه‌ای و دریافت رویدادها">
+<style>
+    @font-face {
+        font-family: "Arad";
+        src: url("arad.ttf") format("truetype");
+        font-display: swap;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --bg: #0c0c0f;
+        --card: rgba(24, 24, 27, 0.6);
+        --border: #27272a;
+        --text: #e4e4e7;
+        --muted: #a1a1aa;
+        --accent: #a78bfa;
+        --accent-2: #8b5cf6;
+        --code-bg: #131317;
+        --green: #34d399;
+        --red: #f87171;
+        --amber: #fbbf24;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: "Arad", Vazirmatn, Tahoma, sans-serif;
+        background: radial-gradient(ellipse at center, #1f1f29 0%, var(--bg) 70%) fixed;
+        color: var(--text);
+        line-height: 1.9;
+        min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #c4b5fd; }
+
+    .layout {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 40px;
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+    }
+
+    /* ---------- نوار کناری ---------- */
+    aside nav {
+        position: sticky;
+        top: 32px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 20px;
+        font-size: 0.92rem;
+    }
+
+    aside nav .nav-title {
+        color: #fff;
+        font-weight: bold;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    aside nav ol { list-style: none; }
+
+    aside nav li a {
+        display: block;
+        padding: 5px 10px;
+        border-radius: 8px;
+        color: var(--muted);
+    }
+
+    aside nav li a:hover { background: rgba(139, 92, 246, 0.12); color: var(--text); }
+
+    /* ---------- محتوا ---------- */
+    main { min-width: 0; }
+
+    header.hero {
+        text-align: center;
+        padding: 48px 16px 40px;
+    }
+
+    header.hero h1 {
+        font-size: 2rem;
+        color: #fff;
+        margin-bottom: 12px;
+    }
+
+    header.hero h1 span {
+        background: linear-gradient(90deg, #a78bfa, #6366f1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    header.hero p {
+        color: var(--muted);
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 30px;
+        margin-bottom: 28px;
+    }
+
+    section h2 {
+        color: #fff;
+        font-size: 1.35rem;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        scroll-margin-top: 24px;
+    }
+
+    section h3 {
+        color: var(--accent);
+        font-size: 1.05rem;
+        margin: 22px 0 8px;
+    }
+
+    section p { margin-bottom: 10px; }
+
+    section ul, section ol { padding-right: 22px; margin-bottom: 10px; }
+    section li { margin-bottom: 4px; }
+
+    code {
+        font-family: Consolas, Menlo, monospace;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 1px 7px;
+        font-size: 0.86em;
+        direction: ltr;
+        unicode-bidi: embed;
+    }
+
+    pre {
+        direction: ltr;
+        text-align: left;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+        overflow-x: auto;
+        margin: 12px 0 16px;
+        font-size: 0.88rem;
+        line-height: 1.65;
+    }
+
+    pre code {
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: inherit;
+        white-space: pre;
+    }
+
+    pre .cmt { color: #6b7280; }
+    pre .str { color: #a5d6ff; }
+    pre .key { color: #c4b5fd; }
+    pre .num { color: #fbbf24; }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0 16px;
+        font-size: 0.93rem;
+    }
+
+    th, td {
+        border: 1px solid var(--border);
+        padding: 9px 13px;
+        text-align: right;
+    }
+
+    th { background: rgba(139, 92, 246, 0.1); color: #fff; }
+    td code { white-space: nowrap; }
+
+    .method-badge {
+        display: inline-block;
+        background: linear-gradient(90deg, #8b5cf6, #4f46e5);
+        color: #fff !important;
+        border-radius: 8px;
+        padding: 1px 12px;
+        font-size: 0.85rem;
+        letter-spacing: 0.4px;
+    }
+
+    .endpoint {
+        direction: ltr;
+        text-align: left;
+        display: block;
+        background: var(--code-bg);
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 10px 0 14px;
+        font-family: Consolas, Menlo, monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        color: #d8b4fe;
+    }
+
+    .note {
+        border-right: 3px solid var(--accent-2);
+        background: rgba(139, 92, 246, 0.08);
+        border-radius: 8px;
+        padding: 10px 16px;
+        margin: 12px 0;
+        font-size: 0.94rem;
+    }
+
+    .warn { border-right-color: var(--amber); background: rgba(251, 191, 36, 0.07); }
+
+    .ok   { color: var(--green); }
+    .err  { color: var(--red); }
+
+    footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.88rem;
+        padding-bottom: 40px;
+    }
+
+    @media (max-width: 860px) {
+        .layout { grid-template-columns: 1fr; }
+        aside nav { position: static; }
+    }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside>
+    <nav aria-label="فهرست مطالب">
+        <div class="nav-title">🤖 مستندات ربات‌ها</div>
+        <ol>
+            <li><a href="#intro">معرفی</a></li>
+            <li><a href="#quickstart">شروع سریع</a></li>
+            <li><a href="#getme">getMe</a></li>
+            <li><a href="#sendmessage">sendMessage</a></li>
+            <li><a href="#sendphoto">sendPhoto</a></li>
+            <li><a href="#senddocument">sendDocument</a></li>
+            <li><a href="#getchat">getChat</a></li>
+            <li><a href="#editmessage">editMessage</a></li>
+            <li><a href="#deletemessage">deleteMessage</a></li>
+            <li><a href="#forwardmessage">forwardMessage</a></li>
+            <li><a href="#answercallbackquery">answerCallbackQuery</a></li>
+            <li><a href="#banchatmember">banChatMember</a></li>
+            <li><a href="#unbanchatmember">unbanChatMember</a></li>
+            <li><a href="#promotechatmember">promoteChatMember</a></li>
+            <li><a href="#restrictchatmember">restrictChatMember</a></li>
+            <li><a href="#getmycommands">getMyCommands</a></li>
+            <li><a href="#setmycommands">setMyCommands</a></li>
+            <li><a href="#deletemycommands">deleteMyCommands</a></li>
+            <li><a href="#getupdates">getUpdates</a></li>
+            <li><a href="#webhook">وب‌هوک (Webhook)</a></li>
+            <li><a href="#keyboard">دکمه‌های شیشه‌ای</a></li>
+            <li><a href="#replykeyboard">کیبورد پاسخ</a></li>
+            <li><a href="#commands">دستورهای ربات</a></li>
+            <li><a href="#errors">خطاها</a></li>
+            <li><a href="#example">نمونهٔ کامل (Python)</a></li>
+            <li><a href="#security">نکات امنیتی</a></li>
+        </ol>
+    </nav>
+</aside>
+
+<main>
+
+<header class="hero">
+    <h1>مستندات <span>Bot API</span> چاپار</h1>
+    <p>
+        با Bot API چاپار می‌توانید رباتی بسازید که در گفتگوهای خصوصی و گروه‌ها پیام، عکس و فایل بفرستد،
+        به کلیک کاربران واکنش نشان دهد، دکمه‌های شیشه‌ای و کیبورد پاسخ نمایش دهد، فهرست دستورهایش را
+        ثبت کند، پیام‌هایش را ویرایش یا حذف کند و به‌عنوان مدیرِ گروه اعضا را مدیریت کند.
+    </p>
+</header>
+
+<!-- ================= معرفی ================= -->
+<section id="intro">
+    <h2>📌 معرفی</h2>
+    <p>
+        هر ربات یک حساب کاربری معمولی در چاپار است (با نشان «ربات») که از طریق یک
+        <strong>توکن API</strong> کنترل می‌شود. کاربران می‌توانند به ربات پیام خصوصی بدهند یا
+        آن را به گروه‌ها اضافه کنند؛ سرورِ شما با توکن، پیام‌ها را دریافت و پاسخ می‌دهد.
+    </p>
+    <p>
+        برای ساخت ربات، از داخل چاپار گفتگوی خصوصی با
+        <code>@botfather</code> را باز کنید و دستور <code>/newbot</code> را بفرستید.
+        سایر دستورهای مفید: <code>/mybots</code> ، <code>/token</code> ، <code>/revoke</code> ،
+        <code>/profile</code> ، <code>/setcommands</code> ، <code>/deletebot</code>.
+        بات‌فادر بعد از ساخت ربات و در پاسخ <code>/token</code> و <code>/revoke</code>،
+        دکمهٔ «کپی توکن» می‌دهد که توکن را مستقیم در کلیپ‌بورد شما کپی می‌کند.
+    </p>
+</section>
+
+<!-- ================= شروع سریع ================= -->
+<section id="quickstart">
+    <h2>🚀 شروع سریع</h2>
+
+    <h3>آدرس پایه</h3>
+    <span class="endpoint">https://web.chaapar.ir/bot&lt;token&gt;/&lt;method&gt;</span>
+    <p>
+        کافی است توکن ربات خود را جای <code>&lt;token&gt;</code> و نام متد را جای
+        <code>&lt;method&gt;</code> بگذارید؛ مثال:
+        <code>…/bot12345:ABC…/sendMessage</code>
+    </p>
+
+    <h3>ارسال درخواست</h3>
+    <ul>
+        <li>همهٔ متدها با <strong>GET</strong> یا <strong>POST</strong> فراخوانی می‌شوند.</li>
+        <li>پارامترها به‌صورت <code>form-data</code> ، query string یا بدنهٔ JSON قابل ارسال‌اند.</li>
+        <li>به‌جای قرار دادن توکن در مسیر، می‌توانید آن را در هدر بفرستید:
+            <code>Authorization: Bearer &lt;token&gt;</code></li>
+    </ul>
+
+    <h3>قالب پاسخ</h3>
+    <pre><code><span class="cmt">// موفق</span>
+{<span class="key">"ok"</span>: <span class="num">true</span>, <span class="key">"result"</span>: ...}
+
+<span class="cmt">// خطا (+ کد HTTP مناسب)</span>
+{<span class="key">"ok"</span>: <span class="num">false</span>, <span class="key">"error_code"</span>: <span class="num">401</span>, <span class="key">"description"</span>: <span class="str">"Invalid bot token"</span>}</code></pre>
+</section>
+
+<!-- ================= getMe ================= -->
+<section id="getme">
+    <h2><span class="method-badge">getMe</span></h2>
+    <p>اطلاعات خودِ ربات را برمی‌گرداند. برای تست صحت توکن مناسب است.</p>
+
+    <span class="endpoint">GET /bot&lt;token&gt;/getMe</span>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"id"</span>:<span class="num">3657999999999999</span>,<span class="key">"username"</span>:<span class="str">"myshop_bot"</span>,<span class="key">"name"</span>:<span class="str">"ربات فروشگاه"</span>}}</code></pre>
+</section>
+
+<!-- ================= sendMessage ================= -->
+<section id="sendmessage">
+    <h2><span class="method-badge">sendMessage</span></h2>
+    <p>ارسال پیام متنی. یکی از <code>user_id</code> یا <code>chat_id</code> الزامی است.</p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/sendMessage</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>text</code></td><td>String</td><td>بله</td><td>متن پیام — حداکثر ۴۰۰۰ نویسه</td></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>یکی</td><td>شناسهٔ گروه/کانالی که ربات عضو آن است</td></tr>
+        <tr><td><code>user_id</code></td><td>Integer</td><td>یکی</td><td>شناسهٔ کاربر برای گفتگوی خصوصی؛ اگر گفتگو وجود نداشته باشد ساخته می‌شود</td></tr>
+        <tr><td><code>reply_to</code></td><td>Integer</td><td>خیر</td><td>شناسهٔ پیام مورد پاسخ</td></tr>
+        <tr><td><code>reply_markup</code></td><td>JSON String</td><td>خیر</td><td>دکمه‌های شیشه‌ای یا کیبورد پاسخ — <a href="#keyboard">دکمه‌های شیشه‌ای</a> · <a href="#replykeyboard">کیبورد پاسخ</a></td></tr>
+    </table>
+
+    <pre><code>POST /bot&lt;token&gt;/sendMessage
+chat_id=<span class="num">123</span>&amp;text=<span class="str">سفارش ثبت شد</span></code></pre>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"message_id"</span>:<span class="num">3658000000000000</span>,<span class="key">"chat_id"</span>:<span class="num">123</span>}}</code></pre>
+
+    <div class="note">
+        خطاهای رایج: <span class="err">400</span> reply_markup نامعتبر ·
+        <span class="err">403</span> Bot is not a member of this chat ·
+        <span class="err">404</span> User not found
+    </div>
+</section>
+
+<!-- ================= sendPhoto ================= -->
+<section id="sendphoto">
+    <h2><span class="method-badge">sendPhoto</span></h2>
+    <p>
+        ارسال عکس با آپلود مستقیم از سرور شما (<code>multipart/form-data</code>، فیلد
+        <code>photo</code>). حداکثر ۵ مگابایت — فرمت‌های png/jpg/gif/webp.
+    </p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/sendPhoto</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>photo</code></td><td>File</td><td>بله</td><td>فایل عکس در بدنهٔ multipart — حداکثر ۵MB</td></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>یکی</td><td>شناسهٔ گروه/کانالی که ربات عضو آن است</td></tr>
+        <tr><td><code>user_id</code></td><td>Integer</td><td>یکی</td><td>شناسهٔ کاربر برای گفتگوی خصوصی؛ در صورت نبود ساخته می‌شود</td></tr>
+        <tr><td><code>caption</code></td><td>String</td><td>خیر</td><td>متن زیر عکس — حداکثر ۴۰۰۰ نویسه</td></tr>
+        <tr><td><code>reply_to</code></td><td>Integer</td><td>خیر</td><td>شناسهٔ پیام مورد پاسخ</td></tr>
+        <tr><td><code>reply_markup</code></td><td>JSON String</td><td>خیر</td><td>دکمه‌های شیشه‌ای یا کیبورد پاسخ — <a href="#keyboard">دکمه‌های شیشه‌ای</a> · <a href="#replykeyboard">کیبورد پاسخ</a></td></tr>
+    </table>
+
+    <pre><code>curl -X POST https://web.chaapar.ir/bot&lt;token&gt;/sendPhoto \
+  -F <span class="str">"chat_id=123"</span> \
+  -F <span class="str">"caption=تصویر محصول"</span> \
+  -F <span class="str">"photo=@product.jpg"</span></code></pre>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"message_id"</span>:<span class="num">3658000000000010</span>,<span class="key">"chat_id"</span>:<span class="num">123</span>,<span class="key">"photo"</span>:<span class="str">"photos/66e4…jpg"</span>}}</code></pre>
+
+    <div class="note warn">
+        خطاهای رایج: <span class="err">400</span> Photo is too large (max 5 MB) ·
+        <span class="err">400</span> Unsupported image format ·
+        <span class="err">403</span> Bot is not a member of this chat
+    </div>
+</section>
+
+<!-- ================= sendDocument ================= -->
+<section id="senddocument">
+    <h2><span class="method-badge">sendDocument</span></h2>
+    <p>
+        ارسال فایل با آپلود مستقیم (<code>multipart/form-data</code>، فیلد
+        <code>document</code>). حداکثر ۲۵ مگابایت؛ برای ویدئو (mp4/mkv/webm و…) ۱۰۰ مگابایت.
+        فرمت‌های مجاز مثل آپلود وب: pdf ، office ، zip/rar/7z ، mp3/wav/ogg ، mp4/mkv و…
+    </p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/sendDocument</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>document</code></td><td>File</td><td>بله</td><td>فایل در بدنهٔ multipart</td></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>یکی</td><td>شناسهٔ گروه/کانال</td></tr>
+        <tr><td><code>user_id</code></td><td>Integer</td><td>یکی</td><td>گفتگوی خصوصی؛ در صورت نبود ساخته می‌شود</td></tr>
+        <tr><td><code>document_name</code></td><td>String</td><td>خیر</td><td>نام نمایشی فایل (پیش‌فرض: نام اصلی فایل)</td></tr>
+        <tr><td><code>caption</code></td><td>String</td><td>خیر</td><td>متن همراه فایل — حداکثر ۴۰۰۰ نویسه</td></tr>
+        <tr><td><code>reply_to</code></td><td>Integer</td><td>خیر</td><td>شناسهٔ پیام مورد پاسخ</td></tr>
+        <tr><td><code>reply_markup</code></td><td>JSON String</td><td>خیر</td><td>دکمه‌های شیشه‌ای یا کیبورد پاسخ — <a href="#keyboard">دکمه‌های شیشه‌ای</a> · <a href="#replykeyboard">کیبورد پاسخ</a></td></tr>
+    </table>
+
+    <pre><code>curl -X POST https://web.chaapar.ir/bot&lt;token&gt;/sendDocument \
+  -F <span class="str">"chat_id=123"</span> \
+  -F <span class="str">"caption=فاکتور سفارش"</span> \
+  -F <span class="str">"document=@invoice.pdf"</span></code></pre>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"message_id"</span>:<span class="num">3658000000000011</span>,<span class="key">"chat_id"</span>:<span class="num">123</span>,
+  <span class="key">"document"</span>:<span class="str">"documents/a1b2…pdf"</span>,<span class="key">"document_name"</span>:<span class="str">"invoice.pdf"</span>}}</code></pre>
+
+    <div class="note">
+        محتوای فایل با پسوند اعلام‌شده بررسی می‌شود (magic bytes)؛ اگر مطابقت نداشته باشد
+        خطای <span class="err">400</span> File content does not match its extension برمی‌گردد.
+    </div>
+</section>
+
+<!-- ================= getChat ================= -->
+<section id="getchat">
+    <h2><span class="method-badge">getChat</span></h2>
+    <p>اطلاعات کامل یک گفتگو. ربات باید عضو آن باشد.</p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/getChat</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گفتگو (گروه، کانال یا خصوصی)</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{
+  <span class="key">"id"</span>: <span class="num">123</span>, <span class="key">"type"</span>: <span class="str">"group"</span>, <span class="key">"title"</span>: <span class="str">"گروه فروشگاه"</span>,
+  <span class="key">"profile"</span>: <span class="str">"groups/default.png"</span>, <span class="key">"member_count"</span>: <span class="num">42</span>,
+  <span class="key">"is_channel"</span>: <span class="num">false</span>, <span class="key">"is_verified"</span>: <span class="num">false</span>, <span class="key">"is_public"</span>: <span class="num">true</span>
+}}</code></pre>
+
+    <ul>
+        <li><code>type</code> یکی از <code>group</code> / <code>channel</code> / <code>private</code>.</li>
+        <li>برای گفتگوی خصوصی به‌جای فیلدهای گروه، این فیلدها برگردانده می‌شود:
+            <code>username</code> ، <code>first_name</code> ، <code>profile</code> طرف مقابل.</li>
+    </ul>
+
+    <div class="note warn">
+        خطاهای رایج: <span class="err">403</span> Bot is not a member of this chat ·
+        <span class="err">404</span> Chat not found
+    </div>
+</section>
+
+<!-- ================= editMessage ================= -->
+<section id="editmessage">
+    <h2><span class="method-badge">editMessage</span></h2>
+    <p>ویرایش متن پیام‌هایی که خودِ ربات فرستاده است.</p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/editMessage</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گفتگوی پیام</td></tr>
+        <tr><td><code>message_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ پیام مورد ویرایش</td></tr>
+        <tr><td><code>text</code></td><td>String</td><td>بله</td><td>متن جدید — حداکثر ۴۰۰۰ نویسه</td></tr>
+        <tr><td><code>reply_markup</code></td><td>JSON String</td><td>خیر</td><td>در صورت ارسال، دکمه‌های پیام جایگزین می‌شوند — <code>inline_keyboard</code> برای شیشه‌ای، <code>keyboard</code>/<code>remove_keyboard</code> برای کیبورد پاسخ</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"message_id"</span>:<span class="num">3658000000000000</span>,<span class="key">"chat_id"</span>:<span class="num">123</span>,<span class="key">"edited_at"</span>:<span class="str">"2026-08-24 12:00:00"</span>}}</code></pre>
+
+    <div class="note">
+        مناسب برای به‌روزرسانی منو بعد از کلیک کاربر: پیام اصلی را ویرایش کنید و
+        <code>reply_markup</code> جدید بفرستید.
+    </div>
+
+    <div class="note warn">
+        خطاهای رایج: <span class="err">404</span> Message not found ·
+        <span class="err">403</span> Bot can only edit its own messages ·
+        <span class="err">403</span> System messages cannot be edited
+    </div>
+</section>
+
+<!-- ================= deleteMessage ================= -->
+<section id="deletemessage">
+    <h2><span class="method-badge">deleteMessage</span></h2>
+    <p>
+        حذف پیام. ربات همیشه می‌تواند پیام‌های خودش را حذف کند؛ حذف پیام دیگران فقط وقتی
+        ممکن است که ربات در آن گروه <strong>مدیر یا ناظم</strong> باشد.
+    </p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/deleteMessage</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گفتگوی پیام</td></tr>
+        <tr><td><code>message_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ پیام مورد حذف</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"message_id"</span>:<span class="num">3658000000000000</span>,<span class="key">"chat_id"</span>:<span class="num">123</span>,<span class="key">"deleted"</span>:<span class="num">true</span>}}</code></pre>
+
+    <div class="note warn">
+        خطاهای رایج: <span class="err">404</span> Message not found ·
+        <span class="err">403</span> Bot can only delete its own messages
+    </div>
+</section>
+
+<!-- ================= forwardMessage ================= -->
+<section id="forwardmessage">
+    <h2><span class="method-badge">forwardMessage</span></h2>
+    <p>
+        فوروارد یک پیام از یک گفتگو به گفتگوی دیگر — ربات باید عضو هر دو گفتگو باشد.
+        متن، عکس، فایل و لوکیشنِ پیام کپی می‌شود؛ کلاینت‌ها آن را با نشان «فورواردشده» و
+        ذکر فرستندهٔ اصلی نمایش می‌دهند و در <a href="#getupdates">getUpdates</a> فیلد
+        <code>forward_from</code> دارد.
+    </p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/forwardMessage</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گفتگوی مقصد</td></tr>
+        <tr><td><code>from_chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گفتگوی مبدأ</td></tr>
+        <tr><td><code>message_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ پیام در گفتگوی مبدأ</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"message_id"</span>:<span class="num">3658000000000012</span>,<span class="key">"chat_id"</span>:<span class="num">456</span>}}</code></pre>
+
+    <ul>
+        <li>پاسخ فورواردشده با کلیدهای گفتگوی مقصد دوباره رمزنگاری می‌شود؛ محتوای اصلی دست‌نخورده می‌ماند.</li>
+        <li>پیام سیستمی و پیام حذف‌شده قابل فوروارد نیست (<span class="err">404</span> Message not found).</li>
+        <li>مقصد خصوصی: مثل sendMessage، کاربر مقصد باید ربات را استارت کرده باشد (<span class="err">403</span>).</li>
+    </ul>
+
+    <div class="note warn">
+        خطاهای رایج: <span class="err">403</span> Bot is not a member of source or destination chat ·
+        <span class="err">404</span> Message not found
+    </div>
+</section>
+
+<!-- ================= answerCallbackQuery ================= -->
+<section id="answercallbackquery">
+    <h2><span class="method-badge">answerCallbackQuery</span></h2>
+    <p>
+        پاسخ به کلیک دکمه. اگر <code>text</code> بفرستید، همان کاربری که کلیک کرده یک اعلان کوتاه
+        کنار کیبورد پیام می‌بیند — مثلاً «سفارش شما ثبت شد».
+    </p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/answerCallbackQuery</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>callback_query_id</code></td><td>String</td><td>بله</td><td>شناسهٔ رویداد از getUpdates (<code>callback_query.id</code>)</td></tr>
+        <tr><td><code>text</code></td><td>String</td><td>خیر</td><td>متن اعلان برای کاربر — حداکثر ۲۰۰ نویسه</td></tr>
+        <tr><td><code>show_alert</code></td><td>Boolean</td><td>خیر</td><td>نمایش اعلان با رنگ هشدار (پیش‌فرض: false)</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"answered"</span>:<span class="num">true</span>}}</code></pre>
+
+    <div class="note">
+        این متد همیشه <code>ok:true</code> برمی‌گرداند (حتی اگر رویداد قدیمی باشد)؛ فراخوانی تکراری بی‌اثر است.
+        اگر تا ~۶ ثانیه بعد از کلیک پاسخ بدهید، اعلان همان لحظه به کاربر نمایش داده می‌شود.
+    </div>
+</section>
+
+<!-- ================= banChatMember ================= -->
+<section id="banchatmember">
+    <h2><span class="method-badge">banChatMember</span></h2>
+    <p>
+        مسدودسازی عضو: کاربر اخراج می‌شود و دیگر نمی‌تواند با لینک دعوت، درخواست عضویت یا
+        افزودنِ مستقیم به گروه برگردد.
+    </p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/banChatMember</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گروه</td></tr>
+        <tr><td><code>user_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ عضو مورد مسدودسازی</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"chat_id"</span>:<span class="num">123</span>,<span class="key">"user_id"</span>:<span class="num">5</span>,<span class="key">"banned"</span>:<span class="num">true</span>}}</code></pre>
+
+    <ul>
+        <li>ربات باید در آن گروه <strong>مدیر یا ناظم</strong> باشد.</li>
+        <li>مالک گروه قابل مسدودسازی نیست و ناظم نمی‌تواند ناظم دیگر را مسدود کند.</li>
+        <li>پیام سیستمی «… از گروه مسدود شد» ثبت می‌شود (به‌جز کانال‌ها).</li>
+    </ul>
+</section>
+
+<!-- ================= unbanChatMember ================= -->
+<section id="unbanchatmember">
+    <h2><span class="method-badge">unbanChatMember</span></h2>
+    <p>برداشتن مسدودی؛ بعد از آن کاربر می‌تواند دوباره عضو گروه شود. نیازمند مدیر/ناظم بودن ربات.</p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/unbanChatMember</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گروه</td></tr>
+        <tr><td><code>user_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ کاربر</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"chat_id"</span>:<span class="num">123</span>,<span class="key">"user_id"</span>:<span class="num">5</span>,<span class="key">"banned"</span>:<span class="num">false</span>}}</code></pre>
+</section>
+
+<!-- ================= promoteChatMember ================= -->
+<section id="promotechatmember">
+    <h2><span class="method-badge">promoteChatMember</span></h2>
+    <p>تعیین یا سلب ناظمیِ یک عضو.</p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/promoteChatMember</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گروه</td></tr>
+        <tr><td><code>user_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ عضو</td></tr>
+        <tr><td><code>moderator</code></td><td>Boolean</td><td>خیر</td><td><code>true</code> = ناظم‌کردن (پیش‌فرض)، <code>false</code> = سلب ناظمی</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"chat_id"</span>:<span class="num">123</span>,<span class="key">"user_id"</span>:<span class="num">5</span>,<span class="key">"moderator"</span>:<span class="num">true</span>}}</code></pre>
+
+    <div class="note warn">
+        فقط <strong>مالک گروه</strong> می‌تواند ناظم تعیین کند؛ یعنی ربات باید در آن گروه
+        مدیر (owner) باشد. وضعیت مالک قابل تغییر نیست.
+    </div>
+</section>
+
+<!-- ================= restrictChatMember ================= -->
+<section id="restrictchatmember">
+    <h2><span class="method-badge">restrictChatMember</span></h2>
+    <p>
+        سکوت‌کردن عضو: اجازهٔ ارسال پیام او در گروه گرفته می‌شود. نیازمند مدیر/ناظم بودن ربات.
+        مالک و ناظم‌ها قابل محدودشدن نیستند.
+    </p>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/restrictChatMember</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>chat_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ گروه</td></tr>
+        <tr><td><code>user_id</code></td><td>Integer</td><td>بله</td><td>شناسهٔ عضو</td></tr>
+        <tr><td><code>mute</code></td><td>Boolean</td><td>خیر</td><td><code>true</code> = سکوت (پیش‌فرض)، <code>false</code> = رفع سکوت</td></tr>
+        <tr><td><code>until</code></td><td>Integer</td><td>خیر</td><td>زمان پایان سکوت به‌صورت Unix timestamp؛ بدون آن سکوت نامحدود است</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"chat_id"</span>:<span class="num">123</span>,<span class="key">"user_id"</span>:<span class="num">5</span>,
+  <span class="key">"muted"</span>:<span class="num">true</span>,<span class="key">"until"</span>:<span class="num">1771100000</span>}}</code></pre>
+
+    <div class="note">
+        مثال سکوت یک‌ساعته: <code>until=</code> زمان فعلی + ۳۶۰۰ · رفع سکوت:
+        <code>mute=false</code>
+    </div>
+</section>
+
+<!-- ================= getUpdates ================= -->
+<section id="getupdates">
+    <h2><span class="method-badge">getUpdates</span></h2>
+    <p>
+        دریافت پیام‌ها و کلیک دکمه‌ها با الگوی Long Polling. خروجی دو نوع update دارد:
+    </p>
+    <ul>
+        <li><code>message</code> — پیام خصوصی کاربران یا پیام گروه‌هایی که ربات عضوشده</li>
+        <li><code>callback_query</code> — کلیک روی دکمهٔ شیشه‌ای (شامل <code>from</code> ، <code>message</code> ، <code>data</code>)؛ با <a href="#answercallbackquery">answerCallbackQuery</a> به آن پاسخ دهید</li>
+    </ul>
+
+    <span class="endpoint">POST /bot&lt;token&gt;/getUpdates</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>پیش‌فرض</th><th>توضیح</th></tr>
+        <tr><td><code>offset</code></td><td>۰</td><td>آخرین <code>update_id</code> پردازش‌شده (برای هر دو نوع update). مقدار ویژهٔ <code>-1</code>: همهٔ آپدیت‌های قبلی کنار گذاشته می‌شوند — صف کلیک‌ها کامل پاک می‌شود و <code>resume_from</code> برای ادامه برمی‌گردد.</td></tr>
+        <tr><td><code>limit</code></td><td>۵۰</td><td>حداکثر تعداد آیتم (۱ تا ۱۰۰)</td></tr>
+        <tr><td><code>timeout</code></td><td>۰</td><td>Long Polling — تا این تعداد ثانیه منتظر رویداد جدید می‌ماند (حداکثر ۲۵)</td></tr>
+    </table>
+
+    <div class="note">
+        ریست‌کردن صف با <code>offset=-1</code> — خروجی این حالت به‌جای آرایه، یک آبجکت است:
+    </div>
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"cleared"</span>:<span class="num">true</span>,<span class="key">"resume_from"</span>:<span class="num">3658000000000123</span>}}</code></pre>
+    <p>
+        بعد از آن، حلقه را با <code>offset = resume_from</code> ادامه دهید؛ هیچ‌کدام از پیام‌ها و
+        callbackهای قبلی دیگر تحویل داده نمی‌شوند.
+    </p>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:[
+  {<span class="key">"update_id"</span>: <span class="num">3658000000000001</span>,
+   <span class="key">"message"</span>: {<span class="key">"message_id"</span>: <span class="num">3658000000000001</span>,
+               <span class="key">"from"</span>: {<span class="key">"id"</span>: <span class="num">5</span>, <span class="key">"username"</span>: <span class="str">"aydin"</span>, <span class="key">"name"</span>: <span class="str">"Aydin"</span>},
+               <span class="key">"chat"</span>: {<span class="key">"id"</span>: <span class="num">3658000000000000</span>, <span class="key">"type"</span>: <span class="str">"private"</span>, <span class="key">"title"</span>: <span class="str">"@aydin"</span>},
+               <span class="key">"date"</span>: <span class="num">1771000000</span>, <span class="key">"text"</span>: <span class="str">"سلام"</span>,
+               <span class="key">"photo"</span>: null, <span class="key">"document"</span>: null, <span class="key">"document_name"</span>: null,
+               <span class="key">"location"</span>: null, <span class="key">"reply_to"</span>: <span class="num">0</span>, <span class="key">"forward_from"</span>: null}},
+  {<span class="key">"update_id"</span>: <span class="num">3658000000000002</span>,
+   <span class="key">"callback_query"</span>: {<span class="key">"id"</span>: <span class="str">"3658000000000002"</span>,
+                     <span class="key">"from"</span>: {<span class="key">"id"</span>: <span class="num">5</span>, <span class="key">"username"</span>: <span class="str">"aydin"</span>, <span class="key">"name"</span>: <span class="str">"Aydin"</span>},
+                     <span class="key">"message"</span>: {<span class="key">"message_id"</span>: <span class="num">3657999999999999</span>,
+                                 <span class="key">"chat"</span>: {<span class="key">"id"</span>: <span class="num">3658000000000000</span>, <span class="key">"type"</span>: <span class="str">"private"</span>}},
+                     <span class="key">"data"</span>: <span class="str">"ok_12"</span>}}
+]}</code></pre>
+
+    <ul>
+        <li>الگوی مصرف: <code>offset = update_id آخرین آیتم پردازش‌شده + 1</code> — پیام و callback یک شمارندهٔ مشترک دارند.</li>
+        <li>با <code>timeout=25</code> نیازی به حلقهٔ فشرده نیست؛ callbackهای تأییدشده خودکار پاک می‌شوند.</li>
+        <li>پیام‌های فورواردشده فیلد <code>forward_from</code> دارند: <code>{"id","chat_id","message_id"}</code> فرستندهٔ اصلی؛ برای پیام معمولی <code>null</code> است.</li>
+        <li>پیام‌های دارای کیبورد، فیلد <code>reply_markup</code> (و aliasهای <code>inline_keyboard</code> / <code>keyboard</code> / <code>remove_keyboard</code>) را هم برای بازسازی وضعیت کلاینت دارند.</li>
+    </ul>
+</section>
+
+<!-- ================= وب‌هوک ================= -->
+<section id="webhook">
+    <h2>🔔 وب‌هوک (Webhook)</h2>
+    <p>
+        به‌جای Long Polling با <a href="#getupdates">getUpdates</a> می‌توانید یک URL ثبت کنید تا
+        هر update جدید (پیام یا کلیک دکمه) با درخواست <code>POST</code> — به همان شکلِ آیتم‌های
+        خروجی getUpdates، به‌صورت تک‌عنصره: <code>[{update…}]</code> — به سرور شما ارسال شود.
+        ارسال همان‌لحظه و fire-and-forget است (بدون صف یا retry)؛ پس برای آپدیت‌های عقب‌افتاده
+        همچنان از getUpdates استفاده کنید.
+    </p>
+
+    <h3 id="setwebhook">setWebhook</h3>
+    <span class="endpoint">POST /bot&lt;token&gt;/setWebhook</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr><td><code>url</code></td><td>String</td><td>بله</td><td>آدرس http/https (حداکثر ۵۰۰ نویسه) — رشتهٔ خالی حذف وبهوک</td></tr>
+        <tr><td><code>secret_token</code></td><td>String</td><td>خیر</td><td>حداکثر ۱۲۸ نویسه — در هر درخواست با هدر <code>X-Chaapar-Secret</code> ارسال می‌شود تا اصالت آن را بررسی کنید</td></tr>
+    </table>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"url"</span>:<span class="str">"https://example.com/chaapar-hook"</span>,
+  <span class="key">"has_custom_certificate"</span>:<span class="num">false</span>,<span class="key">"pending_update_count"</span>:<span class="num">0</span>}}</code></pre>
+
+    <h3 id="getwebhookinfo">getWebhookInfo</h3>
+    <span class="endpoint">POST /bot&lt;token&gt;/getWebhookInfo</span>
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:{<span class="key">"url"</span>:<span class="str">"https://example.com/chaapar-hook"</span>,
+  <span class="key">"has_custom_certificate"</span>:<span class="num">false</span>,<span class="key">"pending_update_count"</span>:<span class="num">0</span>}}</code></pre>
+    <p>اگر وبهوکی تنظیم نشده باشد <code>url</code> رشتهٔ خالی برمی‌گردد.</p>
+
+    <h3 id="deletewebhook">deleteWebhook</h3>
+    <span class="endpoint">POST /bot&lt;token&gt;/deleteWebhook</span>
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:<span class="num">true</span>}</code></pre>
+    <p>وب‌هوک را حذف می‌کند؛ بعد از آن آپدیت‌ها فقط از طریق getUpdates تحویل داده می‌شوند.</p>
+
+    <div class="note warn">
+        سرور شما باید سریع پاسخ دهد؛ درخواست وبهوک بعد از چند ثانیه رها می‌شود و دوباره تلاش نمی‌شود.
+        برای احراز اصالت، همیشه مقدار هدر <code>X-Chaapar-Secret</code> را با
+        <code>secret_token</code> ثبت‌شده مقایسه کنید.
+    </div>
+</section>
+
+<!-- ================= دکمه‌های شیشه‌ای ================= -->
+<section id="keyboard">
+    <h2>⌨️ دکمه‌های شیشه‌ای (Inline Keyboard)</h2>
+    <p>
+        با پارامتر <code>reply_markup</code> در sendMessage ، sendPhoto ، sendDocument و editMessage
+        می‌توانید زیر پیام دکمه اضافه کنید. هر دکمه دقیقاً یکی از سه کار را دارد:
+    </p>
+
+    <table>
+        <tr><th>نوع</th><th>پارامتر</th><th>رفتار روی کلاینت</th></tr>
+        <tr>
+            <td>لینک</td>
+            <td><code>"url":"https://…"</code></td>
+            <td>باز شدن لینک در تب جدید — آیکون <strong>فلش ↗</strong> کنار متن دکمه</td>
+        </tr>
+        <tr>
+            <td>رونوشت</td>
+            <td><code>"copy":"متن"</code></td>
+            <td>کپی متن در کلیپ‌بورد کاربر — آیکون <strong>رونوشت 🗂</strong> کنار متن دکمه</td>
+        </tr>
+        <tr>
+            <td>رویداد</td>
+            <td><code>"callback_data":"…"</code></td>
+            <td>ارسال کلیک به ربات از طریق getUpdates (بدون آیکون)</td>
+        </tr>
+    </table>
+
+    <pre><code>{<span class="key">"inline_keyboard"</span>: [
+  [{<span class="key">"text"</span>: <span class="str">"تأیید سفارش"</span>, <span class="key">"callback_data"</span>: <span class="str">"ok_12"</span>},
+   {<span class="key">"text"</span>: <span class="str">"وب‌سایت ما"</span>, <span class="key">"url"</span>: <span class="str">"https://example.com"</span>}],
+  [{<span class="key">"text"</span>: <span class="str">"کد تخفیف"</span>, <span class="key">"copy"</span>: <span class="str">"CHAAPAR-20"</span>}],
+  [{<span class="key">"text"</span>: <span class="str">"رد سفارش"</span>, <span class="key">"callback_data"</span>: <span class="str">"no_12"</span>}]
+]}</code></pre>
+
+    <ul>
+        <li>حداکثر <strong>۸ ردیف</strong>، هر ردیف <strong>۸ دکمه</strong>.</li>
+        <li>متن هر دکمه تا <strong>۶۴ نویسه</strong>؛ <code>callback_data</code> تا <strong>۶۴ بایت</strong>؛
+            <code>copy</code> تا <strong>۵۱۲ نویسه</strong>.</li>
+        <li>اگر چند پارامتر هم‌زمان داده شود، اولویت این است: <code>url</code> سپس <code>copy</code> سپس <code>callback_data</code>.</li>
+        <li>دکمه‌های <code>url</code> و <code>copy</code> رویدادی برای ربات نمی‌فرستند؛ فقط <code>callback_data</code> از طریق getUpdates می‌آید.</li>
+        <li>روی هر دکمه هر کاربر چند بار قابل کلیک است؛ تپ تکراری همان کاربر روی همان دکمه صف اضافی نمی‌سازد.</li>
+    </ul>
+
+    <div class="note">
+        الگوی رایج: بعد از کلیکِ <code>callback_data</code>، ربات با
+        <a href="#answercallbackquery">answerCallbackQuery</a> بازخورد می‌دهد و با
+        <a href="#editmessage">editMessage</a> + <code>reply_markup</code> جدید منو را به‌روز می‌کند.
+    </div>
+</section>
+
+<!-- ================= کیبورد پاسخ ================= -->
+<section id="replykeyboard">
+    <h2>⌨️ کیبورد پاسخ (Reply Keyboard)</h2>
+    <p>
+        به‌جای دکمه‌های زیر پیام می‌توانید یک <strong>نوار دکمهٔ ثابت</strong> زیر ورودی متن نمایش دهید
+        (مثل تله‌گرام). این نوار مستقل از پیام است و تا وقتی ربات آن را عوض یا حذف نکند باقی می‌ماند.
+        در sendMessage ، sendPhoto ، sendDocument و editMessage با همان پارامتر
+        <code>reply_markup</code> ارسال می‌شود؛ فقط به‌جای <code>inline_keyboard</code> از کلید
+        <code>keyboard</code> استفاده کنید:
+    </p>
+
+    <pre><code>{
+  <span class="key">"keyboard"</span>: [
+    [{<span class="key">"text"</span>: <span class="str">"بله"</span>}, {<span class="key">"text"</span>: <span class="str">"خیر"</span>}],
+    [{<span class="key">"text"</span>: <span class="str">"اشتراک لوکیشن"</span>, <span class="key">"request_location"</span>: <span class="num">true</span>}],
+    [{<span class="key">"text"</span>: <span class="str">"🔙 بازگشت"</span>}]
+  ],
+  <span class="key">"one_time_keyboard"</span>: <span class="num">false</span>,
+  <span class="key">"input_field_placeholder"</span>: <span class="str">"گزینه را بزنید"</span>
+}</code></pre>
+
+    <table>
+        <tr><th>کلید / پرچم</th><th>نوع</th><th>توضیح</th></tr>
+        <tr><td><code>keyboard</code></td><td>Array</td><td>الزامی — آرایهٔ ردیف‌ها؛ حداکثر ۱۲ ردیف، هر ردیف ۱۲ دکمه، متن دکمه ۱ تا ۶۴ نویسه</td></tr>
+        <tr><td><code>request_location</code></td><td>Boolean</td><td>دکمهٔ اشتراک لوکیشن — مودال انتخاب موقعیت را باز می‌کند</td></tr>
+        <tr><td><code>one_time_keyboard</code></td><td>Boolean</td><td>بعد از اولین کلیک، نوار خودکار مخفی می‌شود</td></tr>
+        <tr><td><code>input_field_placeholder</code></td><td>String</td><td>متن راهنمای ورودی — حداکثر ۶۴ نویسه</td></tr>
+    </table>
+
+    <div class="note">
+        نوار کیبورد تا وقتی ربات آن را با <code>{"remove_keyboard":true}</code> حذف نکند
+        (یا <code>one_time_keyboard</code> فعال نباشد) همیشه زیر ورودی متن نمایش داده می‌شود.
+    </div>
+
+    <h3>رفتار روی کلاینت</h3>
+    <ul>
+        <li>کلیک هر دکمهٔ معمولی، <strong>متن دکمه را به‌عنوان پیام کاربر ارسال می‌کند</strong>؛ یعنی مثل یک پیام عادی از طریق getUpdates به ربات می‌رسد.</li>
+        <li>دکمهٔ <code>request_location</code> مودال انتخاب موقعیت را باز می‌کند.</li>
+        <li>با <code>one_time_keyboard:true</code> پس از یک کلیک، نوار مخفی می‌شود.</li>
+    </ul>
+
+    <h3>حذف کیبورد</h3>
+    <pre><code>{<span class="key">"remove_keyboard"</span>: <span class="num">true</span>}</code></pre>
+    <p>با ارسال این reply_markup در هر متد ارسال/ویرایش، نوار دکمهٔ فعلی گفتگو پنهان می‌شود.</p>
+</section>
+
+<!-- ================= دستورهای ربات ================= -->
+<section id="commands">
+    <h2>📋 دستورهای ربات</h2>
+    <p>
+        هر ربات می‌تواند تا <strong>۲۰ دستور</strong> با توضیح ثبت کند. کاربران این دستورها را در
+        چت با ربات می‌بینند: منوی <strong>☰ کنار ورودیِ متن</strong> (با توضیح هر دستور) و همچنین
+        فیلتر خودکار هنگام تایپ «/». کلیک روی هر دستور، همان <code>/command</code> را به‌عنوان پیام
+        برای ربات می‌فرستد. در گروه‌ها دستورهای همهٔ ربات‌های عضو تجمیع و با
+        <code>@username</code> متمایز می‌شوند.
+    </p>
+
+    <!-- setMyCommands -->
+    <h3 id="setmycommands">setMyCommands</h3>
+    <span class="endpoint">POST /bot&lt;token&gt;/setMyCommands</span>
+
+    <table>
+        <tr><th>پارامتر</th><th>نوع</th><th>الزام</th><th>توضیح</th></tr>
+        <tr>
+            <td><code>commands</code></td>
+            <td>JSON Array</td>
+            <td>بله</td>
+            <td>آرایه‌ای از <code>{"command":"…","description":"…"}</code> — آرایهٔ خالی = حذف همه</td>
+        </tr>
+    </table>
+
+    <pre><code>POST /bot&lt;token&gt;/setMyCommands
+Content-Type: application/json
+
+{<span class="key">"commands"</span>: [
+  {<span class="key">"command"</span>: <span class="str">"start"</span>, <span class="key">"description"</span>: <span class="str">"شروع ربات"</span>},
+  {<span class="key">"command"</span>: <span class="str">"help"</span>,  <span class="key">"description"</span>: <span class="str">"راهنما و پشتیبانی"</span>},
+  {<span class="key">"command"</span>: <span class="str">"orders"</span>,<span class="key">"description"</span>: <span class="str">"پیگیری سفارش‌ها"</span>}
+]}</code></pre>
+
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:<span class="num">true</span>}</code></pre>
+
+    <ul>
+        <li>نام دستور: ۱ تا ۳۲ نویسه — فقط حروف کوچک انگلیسی، عدد و زیرخط؛ باید با حرف شروع شود (<code>/</code> لازم نیست).</li>
+        <li>توضیح: ۳ تا ۶۴ نویسه.</li>
+        <li>هر فراخوانی فهرست قبلی را <strong>کامل جایگزین</strong> می‌کند.</li>
+        <li>تغییرات بلافاصله در منوی ☰ کاربران اعمال می‌شود.</li>
+    </ul>
+
+    <!-- getMyCommands -->
+    <h3 id="getmycommands">getMyCommands</h3>
+    <span class="endpoint">POST /bot&lt;token&gt;/getMyCommands</span>
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:[
+  {<span class="key">"command"</span>: <span class="str">"start"</span>, <span class="key">"description"</span>: <span class="str">"شروع ربات"</span>},
+  {<span class="key">"command"</span>: <span class="str">"help"</span>,  <span class="key">"description"</span>: <span class="str">"راهنما و پشتیبانی"</span>}
+]}</code></pre>
+    <p>اگر دستوری ثبت نشده باشد، آرایهٔ خالی برمی‌گردد.</p>
+
+    <!-- deleteMyCommands -->
+    <h3 id="deletemycommands">deleteMyCommands</h3>
+    <span class="endpoint">POST /bot&lt;token&gt;/deleteMyCommands</span>
+    <pre><code>{<span class="key">"ok"</span>:<span class="num">true</span>,<span class="key">"result"</span>:<span class="num">true</span>}</code></pre>
+    <p>همان کار <code>setMyCommands</code> با آرایهٔ خالی را می‌کند.</p>
+
+    <div class="note">
+        راه جایگزین بدون کدنویسی: در گفتگو با <code>@botfather</code> دستور
+        <code>/setcommands @username</code> را بزنید (یا دکمهٔ «دستورها ⌨️» در منوی مدیریت ربات) و
+        فهرست را خط‌به‌خط با قالب زیر بفرستید:
+        <br><code>/start - شروع ربات</code><br><code>/help - راهنما</code>
+        <br>ارسال کلمهٔ «پاک» همهٔ دستورها را حذف می‌کند.
+    </div>
+</section>
+
+<!-- ================= خطاها ================= -->
+<section id="errors">
+    <h2>⚠️ کدهای خطا</h2>
+    <table>
+        <tr><th>کد</th><th>معنا</th></tr>
+        <tr><td><span class="err">400</span></td><td>پارامتر نامعتبر یا کمبود پارامتر الزامی</td></tr>
+        <tr><td><span class="err">401</span></td><td>توکن نامعتبر است یا ربات غیرفعال/مسدود شده</td></tr>
+        <tr><td><span class="err">403</span></td><td>ربات مجوز عملیات را ندارد (عدم عضویت در گفتگو، نبود نقش مدیر و…)</td></tr>
+        <tr><td><span class="err">404</span></td><td>کاربر، گفتگو یا پیام مورد نظر پیدا نشد</td></tr>
+        <tr><td><span class="err">503</span></td><td>سرویس ربات‌ها موقتاً غیرفعال است</td></tr>
+    </table>
+</section>
+
+<!-- ================= نمونه کامل ================= -->
+<section id="example">
+    <h2>🐍 نمونهٔ کامل ربات (Python)</h2>
+    <div class="note">
+        اجرا: <code>python bot.py</code> — در شروع، با <code>getUpdates offset=-1</code> همهٔ
+        آپدیت‌های عقب‌مانده کنار گذاشته می‌شود و ربات از جدیدترین پیام ادامه می‌دهد؛ پس ری‌استارت
+        هیچ پیام قدیمی را دوباره پاسخ نمی‌دهد. (تنها اثر جانبی: آپدیت‌های رسیده در فاصلهٔ خاموشیِ
+        ربات پردازش نمی‌شوند.)
+    </div>
+    <pre><code>import json, time, requests
+
+TOKEN = "3658...:abcd1234..."
+API   = f"https://web.chaapar.ir/bot{TOKEN}"
+ADMIN = 5          <span class="cmt"># شناسهٔ ادمین ربات</span>
+
+def api(method, files=None, **params):
+    r = requests.post(f"{API}/{method}", data=params, files=files, timeout=35)
+    data = r.json()
+    if not data.get("ok"):
+        print(f"⚠️ {method}: [{data.get('error_code')}] {data.get('description')}")
+    return data.get("result")
+
+def kb(*rows):     <span class="cmt"># هر ورودی، یک ردیف از دکمه‌های شیشه‌ای</span>
+    return json.dumps({"inline_keyboard": list(rows)}, ensure_ascii=False)
+
+def rkb(*rows, **flags):   <span class="cmt"># کیبورد پاسخ: نوار دکمهٔ ثابت زیر ورودی متن</span>
+    data = {"keyboard": list(rows)}
+    data.update(flags)
+    return json.dumps(data, ensure_ascii=False)
+
+MENU = rkb(                        <span class="cmt"># نوار اصلی ربات؛ تا حذفِ صریح باقی می‌ماند</span>
+    [{"text": "🛒 سفارش‌های من"}, {"text": "💬 پشتیبانی"}],
+    [{"text": "📍 لوکیشن من", "request_location": True}],   <span class="cmt"># مودال انتخاب موقعیت</span>
+    [{"text": "ℹ️ درباره ما"}],
+    input_field_placeholder="گزینه را بزنید یا پیام بنویسید…",
+)
+
+REMOVE_KB = json.dumps({"remove_keyboard": True})
+
+<span class="cmt"># در شروع: همهٔ آپدیت‌های عقب‌مانده (پیام و کلیک) کنار گذاشته می‌شود؛</span>
+<span class="cmt"># بنابراین ری‌استارت ربات هیچ‌چیز را دوباره پردازش/پاسخ نمی‌دهد.</span>
+res = api("getUpdates", offset=-1) or {}
+offset = int(res.get("resume_from", 0))
+
+while True:
+    updates = api("getUpdates", offset=offset, timeout=25) or []
+    for upd in updates:
+        offset = upd["update_id"] + 1      <span class="cmt"># مهم: جلو بردن اشاره‌گر</span>
+
+        if "message" in upd:
+            msg     = upd["message"]
+            chat_id = msg["chat"]["id"]
+            text    = msg.get("text") or ""   <span class="cmt"># پیام‌های عکس/فایل متن ندارند</span>
+
+            if msg.get("location"):           <span class="cmt"># کلیک روی دکمهٔ request_location کیبورد</span>
+                loc = msg["location"]
+                api("sendMessage", chat_id=chat_id,
+                    text=f"لوکیشن دریافت شد: {loc['lat']:.4f}, {loc['lng']:.4f}")
+
+            elif text.startswith("/start"):
+                api("sendMessage", chat_id=chat_id,
+                    text="به ربات فروشگاه خوش آمدید!",
+                    reply_markup=kb(
+                        [{"text": "محصولات", "url": "https://example.com"}],
+                        [{"text": "پشتیبانی", "callback_data": "support"},
+                         {"text": "کد تخفیف", "copy": "CHAAPAR-20"}],   <span class="cmt"># کپی در کلیپ‌بورد</span>
+                    ))
+                api("sendMessage", chat_id=chat_id,       <span class="cmt"># نمایش نوار دکمهٔ پایین صفحه</span>
+                    text="از دکمه‌های پایین صفحه هم می‌توانی استفاده کنی:",
+                    reply_markup=MENU)
+
+            elif text == "🛒 سفارش‌های من":            <span class="cmt"># کلیک دکمه = رسیدن متن به‌عنوان پیام</span>
+                api("sendMessage", chat_id=chat_id, text="فعلاً سفارشی ثبت نشده 🛒")
+
+            elif text == "💬 پشتیبانی":
+                api("sendMessage", chat_id=chat_id, text="تیم پشتیبانی خبرتان می‌کند.",
+                    reply_markup=REMOVE_KB)   <span class="cmt"># بستن نوار</span>
+
+            elif text == "ℹ️ درباره ما":
+                api("sendMessage", chat_id=chat_id, text="ربات نمونهٔ Bot API چاپار.")
+
+            elif text.startswith("/pic"):              <span class="cmt"># ارسال عکس</span>
+                with open("today.jpg", "rb") as f:
+                    api("sendPhoto", chat_id=chat_id,
+                        caption="عکس امروز", files={"photo": f})
+
+            elif text.startswith("/doc"):              <span class="cmt"># ارسال فایل</span>
+                with open("catalog.pdf", "rb") as f:
+                    api("sendDocument", chat_id=chat_id,
+                        caption="کاتالوگ محصول", files={"document": f})
+
+            elif text.startswith("/info"):             <span class="cmt"># اطلاعات یک گفتگو</span>
+                print(api("getChat", chat_id=int(text.split()[1])))
+
+            elif text.startswith("/ban") and msg["from"]["id"] == ADMIN:
+                target = int(text.split()[1])          <span class="cmt"># /ban &lt;user_id&gt;</span>
+                api("banChatMember", chat_id=chat_id, user_id=target)
+                api("sendMessage", chat_id=chat_id, text="کاربر مسدود شد.")
+
+        elif "callback_query" in upd:
+            cb = upd["callback_query"]
+
+            if cb["data"] == "support":
+                api("sendMessage", chat_id=cb["message"]["chat"]["id"],
+                    text="تیم پشتیبانی خبرتان می‌کند.")
+
+            api("answerCallbackQuery",                 <span class="cmt"># بازخورد فوری به کلیک‌کننده</span>
+                callback_query_id=cb["id"],
+                text="درخواست شما ثبت شد ✅")
+
+    if not updates:
+        time.sleep(0.5)
+
+<span class="cmt"># سایر متدهای مدیریت گروه:</span>
+<span class="cmt"># api("unbanChatMember",      chat_id=cid, user_id=uid)</span>
+<span class="cmt"># api("promoteChatMember",    chat_id=cid, user_id=uid, moderator=True)</span>
+<span class="cmt"># api("restrictChatMember",   chat_id=cid, user_id=uid, mute=True, until=int(time.time()) + 3600)</span>
+
+<span class="cmt"># دستورها (نمایش در منوی ☰ کنار ورودی کاربران):</span>
+<span class="cmt"># api("setMyCommands", commands=json.dumps([</span>
+<span class="cmt">#     {"command": "start", "description": "شروع ربات"},</span>
+<span class="cmt">#     {"command": "help",  "description": "راهنما"},</span>
+<span class="cmt"># ]))</span>
+<span class="cmt"># api("getMyCommands")</span>          <span class="cmt"># فهرست فعلی</span>
+<span class="cmt"># api("deleteMyCommands")</span>       <span class="cmt"># حذف همه</span>
+
+<span class="cmt"># سایر متدها:</span>
+<span class="cmt"># api("forwardMessage", chat_id=cid, from_chat_id=src, message_id=mid)</span>
+<span class="cmt"># api("setWebhook",   url="https://example.com/chaapar-hook", secret_token="s3cr3t")</span>
+<span class="cmt"># api("getWebhookInfo")</span>         <span class="cmt"># وضعیت فعلی وبهوک</span>
+<span class="cmt"># api("deleteWebhook")</span>         <span class="cmt"># بازگشت به getUpdates</span></code></pre>
+</section>
+
+<!-- ================= امنیت ================= -->
+<section id="security">
+    <h2>🔐 نکات امنیتی</h2>
+    <ul>
+        <li>توکن معادل گذرواژهٔ ربات است؛ هر کس آن را داشته باشد می‌تواند به‌جای ربات پیام بفرستد.</li>
+        <li>اگر توکن لو رفت، فوراً از بات‌فادر با <code>/revoke</code> توکن جدید بگیرید.</li>
+        <li>در سمت سرور، توکن را در متغیر محیطی نگه دارید — نه داخل کد یا مخزن.</li>
+        <li>پیام‌های چاپار رمزنگاری چندلایه دارند؛ رمزگشایی فقط روی سرور انجام می‌شود و کلاینت شما متن رمزگشایی‌شده را دریافت می‌کند.</li>
+        <li>اگر از وب‌هوک استفاده می‌کنید، حتماً <code>secret_token</code> ثبت کنید و هدر <code>X-Chaapar-Secret</code> هر درخواست ورودی را بررسی کنید — در غیر این صورت هر کسی می‌تواند update جعلی به سرور شما بفرستد.</li>
+    </ul>
+</section>
+
+<footer>
+    چاپار — پلتفرم ربات‌ها · این صفحه مستندات رسمی Bot API است.
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
