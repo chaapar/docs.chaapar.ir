@@ -58,23 +58,36 @@
   document.querySelectorAll("[data-close-nav]").forEach(function (b) { b.addEventListener("click", closeNav); });
   sidebar.addEventListener("click", function (e) { if (e.target.closest("a")) closeNav(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closeNav(); if (document.activeElement === search) search.blur(); }
-    if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openNav(true); }
+    if (e.key === "Escape") {
+      if (document.activeElement === search) {
+        if (search && search.value) { search.value = ""; applySearch(); }
+        else search.blur();
+      }
+      closeNav();
+    }
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openNav(true); }
+    if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); openNav(true); }
   });
   mobile.addEventListener && mobile.addEventListener("change", function () { if (!mobile.matches) closeNav(); });
 
   /* ---------- search ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
   var empty = document.querySelector(".nav-empty");
-  function norm(s) { return (s || "").toLowerCase().replace(/[\u064A]/g, "ی").replace(/[\u0643]/g, "ک").replace(/\u200c/g, " "); }
+  var clearBtn = document.getElementById("nav-search-clear");
+  var searchBox = search ? search.closest(".search") : null;
+  function norm(s) { return (s || "").toLowerCase().replace(/[\u064A]/g, "ی").replace(/[\u0643]/g, "ک").replace(/\u200c/g, " ").replace(/[\u200e\u200f]/g, ""); }
   navLinks.forEach(function (a) {
     var id = a.getAttribute("href").slice(1);
     var target = document.getElementById(id);
-    var extra = target ? (target.querySelector("p") || {}).textContent || "" : "";
-    a._key = norm(a.textContent + " " + id + " " + extra);
+    var extra = target ? (target.textContent || "") : "";
+    if (extra.length > 4000) extra = extra.slice(0, 4000);
+    var sec = a.closest(".nav-sec");
+    var cat = sec && sec.querySelector(".nav-h") ? sec.querySelector(".nav-h").textContent : "";
+    a._key = norm(a.textContent + " " + id + " " + cat + " " + extra);
   });
-  search.addEventListener("input", function () {
-    var q = norm(search.value.trim());
+  function applySearch() {
+    var raw = search.value.trim();
+    var q = norm(raw);
     var any = false;
     document.querySelectorAll("#nav .nav-sec").forEach(function (sec) {
       var shown = 0;
@@ -87,13 +100,18 @@
       if (shown) any = true;
     });
     empty.hidden = any;
-  });
+    empty.textContent = q ? "نتیجه‌ای برای «" + raw + "» پیدا نشد." : "چیزی پیدا نشد.";
+    if (searchBox) searchBox.classList.toggle("has-value", !!raw);
+    if (clearBtn) clearBtn.hidden = !raw;
+  }
+  search.addEventListener("input", applySearch);
   search.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {
       var first = navLinks.filter(function (a) { return !a.parentNode.hidden && !a.closest(".nav-sec").hidden; })[0];
-      if (first) { location.hash = first.getAttribute("href"); closeNav(); }
+      if (first) { location.hash = first.getAttribute("href"); closeNav(); search.blur(); }
     }
   });
+  if (clearBtn) clearBtn.addEventListener("click", function () { search.value = ""; applySearch(); search.focus(); });
 
   /* ---------- light syntax colouring ---------- */
   var KW = /^(import|from|as|while|for|in|if|elif|else|with|def|return|const|let|await|new|true|false|True|False|None|null|print|curl_setopt_array|curl_init|curl_exec|curl_close|json_decode|json_encode|http_build_query|exit)$/;
@@ -142,9 +160,12 @@
     if (!btn) return;
     var pre = btn.closest(".code").querySelector("pre");
     copyText(pre.textContent).then(function () {
-      btn.textContent = "رونوشت شد ✓"; btn.classList.add("done");
-      setTimeout(function () { btn.textContent = "رونوشت"; btn.classList.remove("done"); }, 1600);
-    }, function () { btn.textContent = "خطا"; });
+      btn.textContent = "کپی شد ✓"; btn.classList.add("done");
+      setTimeout(function () { btn.textContent = "کپی"; btn.classList.remove("done"); }, 1600);
+    }, function () {
+      btn.textContent = "خطا";
+      setTimeout(function () { btn.textContent = "کپی"; }, 1600);
+    });
   });
 
   /* ---------- tabs (synced across the page, remembered) ---------- */
